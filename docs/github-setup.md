@@ -36,7 +36,7 @@ Pin exactly three. Swap as better work lands.
 
 **Not pinned, on purpose:** `work-timer` (a real tool — extension, installer, selfcheck —
 just less relevant than the other three), `TEK17-tester` (empty, 1 KB), `threejs` /
-`City_Planning` (no README). Swap in `ifc2plan` when it lands.
+`City_Planning` (no README). Swap in `Arc` when it lands.
 
 Every pinned repo needs: a one-line description, at least 3 topics, and a README whose
 first paragraph says what it is and why it exists.

@@ -16,14 +16,14 @@ business figures, no screenshots of their output.
 
 | Artefact | State |
 |---|---|
-| Site (React + MDX, EN/NO) | built, runs locally, one placeholder post |
+| Site (React + MDX, EN/NO) | live at https://portfolio.maciejpapke.workers.dev, one placeholder post |
 | `docs/PLAN.md` | this file |
 | `docs/IDEAS.md` | 22 post ideas + 3 research topics |
 | `docs/arc-editor-chat-post.md` | hook, thesis, structure, distribution |
-| `docs/github-profile-README.md` | draft, waiting on three decisions |
+| `docs/github-profile-README.md` | draft; the live version is on GitHub |
 | `ifc-revit-learnings.md` | 10 sections, scrubbed |
-| GitHub profile | **bare** — the biggest single gap |
-| `ifc2plan` | does not exist yet |
+| GitHub profile | README live, 3 repos pinned with topics |
+| **Arc** | code exists, but **no git repo, no README, not deployed** — the gap now |
 
 ---
 
@@ -39,14 +39,24 @@ business figures, no screenshots of their output.
 Topics to use: `ifc`, `revit-api`, `bim`, `computational-geometry`, `python`,
 `autodesk-platform-services`, `aec`, `threejs`.
 
-## 2. `ifc2plan` — 2–3 weeks
+## 2. Arc — make it public, 2–3 weeks
 
-- [ ] v0.1: IFC → SVG plan at a cut plane, CLI + Docker
-- [ ] README: problem, one architecture diagram, a generated plan as the hero image,
-      install, "what I'd do differently"
-- [ ] Tests over a small public IFC corpus
-- [ ] Benchmark table vs `ifcopenshell.draw`
+The flagship is Arc, not a separate plan generator. A plan is a section through a model, and
+the honest way to show that is to do it in the viewer: open a real IFC file in the browser,
+cut it with a clip plane, and read the result as a drawing — same Three.js scene, orthographic
+camera. That is one artefact instead of two, and it is the thing a recruiter can click.
+
+- [ ] `git init`, public repo `MaciejPapke/arc`, README with the problem and one screenshot
+- [ ] Deploy the frontend (Cloudflare Worker, same pipeline as the site) so a stranger can open it
+- [ ] Load a public IFC file, orbit it in 3D, cut it with a clip plane, show the plan section
+- [ ] README: one architecture diagram, the clip-plane plan as the hero image, install,
+      "what I'd do differently"
+- [ ] Tests over a small public IFC corpus (geometry in, expected counts/sections out)
 - [ ] Tag `v0.1.0`, then post
+
+Blocker to accept up front: no viewer, no demo. If the IFC loading is not already working, cut
+the scope to one sample file and one clip plane — not an editor, not compliance, not the LLM
+harness.
 
 ## 3. Two posts, then stop writing
 
@@ -87,7 +97,7 @@ them when there are interviews to discuss them in, not before.
 | When | Work |
 |---|---|
 | Week 1 | GitHub profile, CV variants, 10 base-camp applications |
-| Weeks 2–4 | `ifc2plan` v0.1 + post #1 |
+| Weeks 2–4 | Arc public: repo, deploy, IFC clip-plane demo, v0.1 tag + post #1 |
 | Week 5 | Outreach: 20 messages, 10 companies |
 | Week 6+ | Jev post + demo; applications continue in parallel |
 
