@@ -78,6 +78,14 @@ No registry to edit — the glob picks it up.
 
 ## Deploy
 
-`npm run build` → static `dist/`. Cloudflare Pages: build command `npm run build`,
-output directory `dist`. Add a `_redirects` file with `/* /index.html 200` if the host
-does not handle SPA fallback.
+The site is served from [MaciejPapke/portfolio](https://github.com/MaciejPapke/portfolio) by
+Cloudflare Pages, built on every push to `main`.
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Node version | 20 (env `NODE_VERSION`) |
+
+`public/_redirects` holds `/* /index.html 200` so client-side routes such as `/en/writing`
+resolve on a hard refresh. `dist/` is gitignored - Pages builds it from source.
