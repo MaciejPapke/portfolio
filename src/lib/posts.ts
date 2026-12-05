@@ -12,51 +12,28 @@ export type PostMeta = {
 }
 
 /**
- * Frontmatter is read from the raw file so the compiled MDX body stays in its own
- * chunk. Importing the `frontmatter` export instead pulls the whole component into
- * the main bundle and defeats code splitting (Vite warns about exactly that).
+ * Frontmatter comes from the MDX module itself (`remark-mdx-frontmatter` turns the
+ * YAML block into a `frontmatter` export), so there is no second parser to drift.
+ * The bodies stay lazy: `import.meta.glob` without `eager` keeps them in their own
+ * chunks, and only the frontmatter objects land in the main bundle.
  */
-const rawFiles = import.meta.glob('../content/*/*.mdx', {
-  query: '?raw',
-  import: 'default',
+type FrontmatterRecord = {
+  title?: string
+  date?: string
+  summary?: string
+  tags?: string[]
+  draft?: boolean
+}
+
+const metaFiles = import.meta.glob('../content/*/*.mdx', {
+  import: 'frontmatter',
   eager: true,
-}) as Record<string, string>
+}) as Record<string, FrontmatterRecord>
 
 const bodyFiles = import.meta.glob('../content/*/*.mdx') as Record<
   string,
   () => Promise<{ default: ComponentType }>
 >
-
-type FrontmatterValue = string | string[] | boolean
-
-function parseFrontmatter(source: string): Record<string, FrontmatterValue> {
-  const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)
-  if (!match) return {}
-
-  const out: Record<string, FrontmatterValue> = {}
-
-  for (const line of match[1].split(/\r?\n/)) {
-    const pair = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/)
-    if (!pair) continue
-
-    const key = pair[1]
-    const value = pair[2].trim()
-
-    if (value.startsWith('[') && value.endsWith(']')) {
-      out[key] = value
-        .slice(1, -1)
-        .split(',')
-        .map((item) => item.trim().replace(/^["']/, '').replace(/["']$/, ''))
-        .filter(Boolean)
-    } else if (value === 'true' || value === 'false') {
-      out[key] = value === 'true'
-    } else {
-      out[key] = value.replace(/^["']/, '').replace(/["']$/, '')
-    }
-  }
-
-  return out
-}
 
 function parseKey(key: string): { lang: Lang; slug: string } | null {
   const match = key.match(/\/content\/(en|no)\/(.+)\.mdx$/)
@@ -64,22 +41,21 @@ function parseKey(key: string): { lang: Lang; slug: string } | null {
   return { lang: match[1] as Lang, slug: match[2] }
 }
 
-export const posts: PostMeta[] = Object.entries(rawFiles)
-  .map(([key, source]) => {
+export const posts: PostMeta[] = Object.entries(metaFiles)
+  .map(([key, frontmatter]) => {
     const parsed = parseKey(key)
     if (!parsed) return null
 
-    const frontmatter = parseFrontmatter(source)
-    const tags = frontmatter.tags
+    const tags = frontmatter?.tags
 
     const post: PostMeta = {
       slug: parsed.slug,
       lang: parsed.lang,
-      title: String(frontmatter.title ?? parsed.slug),
-      date: String(frontmatter.date ?? '1970-01-01'),
-      summary: String(frontmatter.summary ?? ''),
+      title: String(frontmatter?.title ?? parsed.slug),
+      date: String(frontmatter?.date ?? '1970-01-01'),
+      summary: String(frontmatter?.summary ?? ''),
       tags: Array.isArray(tags) ? tags : undefined,
-      draft: frontmatter.draft === true,
+      draft: frontmatter?.draft === true,
     }
 
     return post
