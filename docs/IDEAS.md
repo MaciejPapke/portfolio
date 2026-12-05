@@ -222,8 +222,8 @@ this without being a marketer — and most people writing it are marketers.
   inbound) → rewrite the title and the opening based on what got clicked → publish again.
 - Report: impressions → clicks, conversations per post, hours per post, cost per
   conversation. Small n, honestly labelled as small n.
-- Second pilot: `ifc2plan` — build nothing further until ten people say they'd use it.
-  That is the demand test, and it costs a week instead of a month.
+- Second pilot: **Arc** — build nothing beyond the IFC clip-plane demo until ten people say
+  they'd use it. That is the demand test, and it costs a week instead of a month.
 
 ### Where it goes wrong
 
