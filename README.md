@@ -37,6 +37,8 @@ src/
     prose.css         MDX/body typography
   content/
     en/*.mdx  no/*.mdx
+cloudflare.config.ts  Worker name, compatibility date, SPA fallback
+public/             static files copied as-is (favicon lives inline in index.html)
 ```
 
 ## Adding a post
@@ -78,14 +80,21 @@ No registry to edit — the glob picks it up.
 
 ## Deploy
 
-The site is served from [MaciejPapke/portfolio](https://github.com/MaciejPapke/portfolio) by
-Cloudflare Pages, built on every push to `main`.
+Live at **https://portfolio.maciejpapke.workers.dev** — a Cloudflare Worker named `portfolio`,
+built and uploaded by [`cf`](https://developers.cloudflare.com/cf/) on every run:
 
-| Setting | Value |
-|---|---|
-| Build command | `npm run build` |
-| Output directory | `dist` |
-| Node version | 20 (env `NODE_VERSION`) |
+```powershell
+npm run deploy      # = cf deploy
+```
 
-`public/_redirects` holds `/* /index.html 200` so client-side routes such as `/en/writing`
-resolve on a hard refresh. `dist/` is gitignored - Pages builds it from source.
+- `@cloudflare/vite-plugin` builds the client and emits the Worker build output; there is no
+  separate `dist` upload step and no Wrangler configuration file.
+- `cloudflare.config.ts` sets `assets.notFoundHandling = "single-page-application"`, which is
+  what makes `/en/writing/<slug>` survive a hard refresh.
+- First run on a new machine: `cf auth login` (Node 22.18+, browser OAuth).
+- A custom domain goes in the same file as `worker.domains = ["maciejpapke.no"]` once one
+  exists; until then the `workers.dev` URL is the canonical one.
+
+`public/` files are copied verbatim, so anything that must not be processed by Vite belongs
+there. Do not add a `_redirects` file: Workers assets reject rewrites to `/index.html` and the
+SPA fallback already covers those routes.
