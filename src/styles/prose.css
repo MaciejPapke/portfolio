@@ -1,0 +1,126 @@
+.prose {
+  max-width: 42rem;
+  color: var(--ink-2);
+}
+
+.prose > * + * {
+  margin-top: 1.15em;
+}
+
+.prose h2 {
+  font-size: var(--step-1);
+  color: var(--ink);
+  margin-top: 2.5em;
+}
+
+.prose h3 {
+  font-size: var(--step-0);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 2em;
+}
+
+.prose p,
+.prose li {
+  line-height: 1.7;
+}
+
+.prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose a {
+  color: var(--accent-ink);
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.prose a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--paper-2);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius);
+}
+
+.prose pre {
+  background: #14161a;
+  color: #e8e6e1;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin-block: 2.5em;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.prose th {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.prose figure {
+  margin-inline: 0;
+}
+
+.prose figcaption {
+  font-size: var(--step--1);
+  color: var(--muted);
+  margin-top: 0.6rem;
+}
