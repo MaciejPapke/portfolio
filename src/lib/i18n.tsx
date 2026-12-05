@@ -35,9 +35,12 @@ const en = {
   },
   about: {
     title: 'About',
-    lead: 'Architect, then engineer. The order matters less than it sounds.',
-    p1: 'I studied architecture and urban planning, then spent two years building the software that turns building models into drawings. That turned out to be the part I actually wanted to do.',
-    p2: 'Since then most of my work has been geometry: reading IFC models as the graphs they are, rebuilding them natively inside authoring tools, and making the result something a reviewer will accept. It is unglamorous and it is measurable, which is why I like it.',
+    lead: 'Software developer. I turn messy building workflows into automation people can rely on.',
+    p1: 'Buildings and the city fabric are complex systems, and most of the friction in them is clerical: the re-keying, the manual takeoffs, the drawing that has to be regenerated because someone moved a wall. I take that apart and make it run itself. The goal is clarity, and something a reviewer can trust.',
+    p2: 'IFC and Revit is where that shows up most. I read building models as the graphs they really are, rebuild them natively through the Revit API and pyRevit, and get drawings out the other end. I built the IFC conversion path of a production pipeline and owned it.',
+    p3: 'Frontend and 3D too: React and three.js, viewers and editors, and the state management that stops them falling over. On the backend it is Python services (Flask, FastAPI), AWS, background jobs, and debugging what happens when one of them dies. The deepest infrastructure in that work was a colleague\'s, and I know where my knowledge stops.',
+    p4: 'Python and JavaScript/TypeScript are where I am fluent — the two I used before AI, including internal tooling for Melhus kommune. Since then I work agent-first: I can build in most languages by driving models with tests, diffs and review. Fluency and familiarity are not the same thing, and I try not to confuse the two.',
+    p5: 'Right now: ifc2plan, which turns IFC into permit-ready plan drawings, and Arc, a browser-based CAD/BIM studio built around the same harness pattern as modern coding agents — IFC checking against TEK17, an editor and a plan view, and an LLM that plans while deterministic code steers the geometry.',
   },
   notFound: {
     title: 'Nothing here',
@@ -81,9 +84,12 @@ const no: typeof en = {
   },
   about: {
     title: 'Om',
-    lead: 'Arkitekt, så utvikler. Rekkefølgen betyr mindre enn det høres ut som.',
-    p1: 'Jeg studerte arkitektur og byplanlegging, og brukte deretter to år på å bygge programvaren som gjør bygningsmodeller om til tegninger. Det viste seg å være den delen jeg egentlig ville holde på med.',
-    p2: 'Siden da har det meste handlet om geometri: lese IFC-modeller som de grafene de er, bygge dem opp igjen i fagverktøy, og gjøre resultatet til noe en saksbehandler godtar. Det er lite glamorøst og det er målbart, og det er derfor jeg liker det.',
+    lead: 'Programvareutvikler. Jeg gjør rotete byggeprosesser om til automasjon folk kan stole på.',
+    p1: 'Bygg og bygningsmasse er komplekse systemer, og mesteparten av friksjonen i dem er administrativ: tastearbeidet, de manuelle mengdeberegningene, tegningen som må lages på nytt fordi noen flyttet en vegg. Jeg tar det fra hverandre og får det til å gå av seg selv. Målet er klarhet, og noe en saksbehandler kan stole på.',
+    p2: 'IFC og Revit er der dette vises mest. Jeg leser bygningsmodeller som de grafene de egentlig er, bygger dem opp igjen gjennom Revit API og pyRevit, og får tegninger ut i andre enden. Jeg bygget IFC-konverteringsdelen av en produksjonspipeline og eide den.',
+    p3: 'Frontend og 3D også: React og three.js, viewere og editorer, og tilstandsstyringen som hindrer at de faller sammen. På backend er det Python-tjenester (Flask, FastAPI), AWS, bakgrunnsjobber, og feilsøking av det som skjer når en av dem dør. Den dypeste infrastrukturen i det arbeidet var en kollegas, og jeg vet hvor kunnskapen min stopper.',
+    p4: 'Python og JavaScript/TypeScript er der jeg er flytende — de to jeg brukte før AI, blant annet internt verktøy for Melhus kommune. Siden da jobber jeg agent-først: jeg kan bygge i de fleste språk ved å styre modeller med tester, differ og gjennomgang. Flyt og kjennskap er ikke det samme, og jeg prøver å ikke blande dem.',
+    p5: 'Akkurat nå: ifc2plan, som gjør IFC om til godkjenningsklare plantegninger, og Arc, et nettbasert CAD/BIM-studio bygget rundt samme mønster som moderne kodeagenter — IFC-kontroll mot TEK17, en editor og en planvisning, og en LLM som planlegger mens deterministisk kode styrer geometrien.',
   },
   notFound: {
     title: 'Ingenting her',
