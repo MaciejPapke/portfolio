@@ -13,6 +13,8 @@ Sources: `../../ifc-revit-learnings.md` (§n) for the technical ones, `PLAN.md` 
 
 <!-- Anything goes. One line each. No promises. -->
 
+- **What AI engineering hiring actually asks for** — RAG, evals, tool calling, agents, fine-tuning. Research the job ads + interview loops, don't guess. (2026-12-17)
+- **Local, data-safe LLMs on my own machine** — run open models locally, test them, keep data off the cloud. Evidence + post.
 
 
 ---
@@ -45,10 +47,21 @@ Columns: **Proves** = what a hiring manager concludes · **Effort** = S/M/L ·
 | Your AI editor can't tell you when it's wrong | Jev / Arc | the differentiated post | L | idea |
 | Architect by training, engineer by trade: what transferred | career | the positioning, and it's shareable | M | idea |
 | What a permit drawing actually requires | domain | authority, and it's searchable | M | idea |
+| The spreadsheet was the map: wildlife records from Excel to a public municipal map | Melhus (`melhus-kommune-notes.md`) | messy real data → trustworthy public output | M | idea |
+| Hundreds of geotechnical documents, organised | Melhus (`melhus-kommune-notes.md`) | biggest impact at Melhus; process + tooling | M | idea |
+| The AI engineer hiring bar: what they test and which parts I can already show | research (below) | direction for learning + which repo to build next | M | idea |
+| Local, data-safe LLMs: running models on my own machine and testing them | research (below) | privacy-first AI; no cloud needed for sensitive building data | M | idea |
+| What writing a little C taught me about memory | `LEARNING.md` Track 1 | you understand the machine, not just frameworks | S | idea |
+| From Python to Rust: rewriting Arc's geometry kernel (with benchmarks) | `LEARNING.md` Track 2 | low-level + own code + measured | M | idea |
+| Why I did not rewrite my whole app in Rust | `LEARNING.md` Track 2 | judgement: scope, boundaries, cost | S | idea |
+| Fuzzing an IFC parser: what a malicious building file can do | `LEARNING.md` Track 3 | security inside the domain | M | idea |
+| What systems programming changed about how I direct AI | `LEARNING.md` Track 0 | architecture judgement over code generation | M | idea |
 | From checklist to PASS/FAIL/UNKNOWN: a compliance checker | TEK17 | you design for uncertainty | M | idea |
 | How do you know a 3D viewer is correct? | research | you work on the unsolved part | L | idea |
 | Do LLMs actually author geometry? (Blender, Bonsai, Rhino, Revit) | research | you measure what others only demo | L | idea |
 | Demand factory: from shipping software to shipping results | research | you think past the deliverable | L | idea |
+| Application architecture: the choices inside one app (case study 1) | roadmap.sh | you can defend a module boundary | M | idea |
+| Solution architecture: how the pieces talk (case study 2, after 1) | roadmap.sh | you can scope a system, not a module | M | idea |
 
 ---
 
@@ -236,11 +249,151 @@ this without being a marketer — and most people writing it are marketers.
 
 ---
 
+## Research topic: the AI engineer hiring bar — and local, data-safe LLMs
+
+Status: to research (noted 2026-12-17). Two linked things: **what employers actually test
+for an AI engineer role**, and **how to run/test LLMs locally so data never leaves the
+machine**. Do not write a post before a small experiment exists.
+
+### A. What the market looks for — read the ads, then the interview loops
+
+Collect 20–30 job descriptions (AI engineer / applied AI / forward-deployed / LLM engineer,
+Norway + EU remote + AEC-tech) and tally which words actually repeat. Working list to verify,
+not assume:
+
+- [ ] **RAG** — chunking, embeddings, vector store, hybrid search, reranking, citations,
+      "answer only from the sources" and measuring groundedness
+- [ ] **Evals** — golden datasets, regression tests for prompts, LLM-as-judge and its
+      failure modes, pass/fail metrics, cost/latency per query
+- [ ] **Tool calling / structured output** — typed schemas, function calling, retries,
+      validation at the boundary (this is the Arc / Jev pattern)
+- [ ] **Agents** — planning vs execution, MCP, sandboxing, human approval, failure recovery
+- [ ] **Fine-tuning** — LoRA / small training runs, when it beats RAG (usually it doesn't),
+      dataset prep; know the trade-off and say so
+- [ ] **Serving / infra** — vLLM, quantization, GPU vs CPU, streaming, tokens/sec, context
+      limits, embeddings at scale
+- [ ] **Safety, privacy and observability** — prompt injection, data residency, traces,
+      prompt versioning
+
+Output of A: a one-page table "what they ask → do I have evidence → what to build" with
+the gaps ranked.
+
+### B. Local, data-safe LLMs on my own machine
+
+Why it matters for my domain: municipal geodata, customer drawings and building models are
+sensitive. "The model runs locally, nothing leaves the machine" is a selling point in AEC /
+public sector and a way to show AI infra skills without an API key.
+
+- [ ] **What I already have:** local models on this PC (check the HF cache / odysseus setup)
+      — which models, which sizes, which runtime (Ollama, llama.cpp, vLLM, LM Studio)
+- [ ] Run one small open model locally for real (e.g. Qwen / Llama / ERNIE class, 4-bit)
+- [ ] **Build a tiny local RAG:** 50–200 of my own documents (IFC/Revit notes, TEK17
+      snippets, Melhus code comments, plan docs) → embeddings → local vector store → local
+      model answers with citations → a small eval set of ~20 questions and a score
+- [ ] **Test the model, not just demo it:** groundedness, hallucination on unanswerable
+      questions (must say "I don't know"), latency, RAM/VRAM, cost = zero
+- [ ] Compare: local 4-bit model vs a hosted API on the same eval — where local wins
+      (privacy, cost, offline) and where it loses (quality)
+- [ ] **Possible public repo:** `local-rag-eval` or similar — runnable on a laptop, tests,
+      README with the numbers, Docker
+- [ ] **Post angle:** "I asked an AI about my own documents without anything leaving my
+      laptop — here is what it got wrong" + a second one "RAG is not magic: what the eval
+      showed"
+
+### Guardrails
+
+- No client data, customer drawings or internal files in any public eval. Use own notes,
+  public regulations (TEK17), public IFC samples and published code.
+- A post only counts once the eval exists — numbers, not impressions.
+- This is for the current AI work pipeline and Arc; it does not replace `Arc` shipping.
+
+---
+
+## Case study pair: application architecture → solution architecture
+
+Status: idea. Effort: M for the first, M for the second. Source:
+[roadmap.sh/software-architect](https://roadmap.sh/software-architect) — the nodes
+`levels-of-architecture`, `application-architecture`, `solution-architecture`.
+
+### Why a pair, and why in this order
+
+The roadmap splits architecture by **scope**, not by tool. Application architecture is
+the internals of one application — modules, layers, and how data access, business logic
+and UI are kept apart. Solution architecture is how several applications and systems
+work together to satisfy one business need — integration points, data flow, technology
+choices across components. Enterprise architecture is the company-wide level and is not
+ours to write about.
+
+Writing one post per level, on the same system, proves the distinction instead of
+quoting it. The pair also fixes the usual failure of architecture posts: they describe a
+diagram nobody had to live with. Here every section is **the choice, the alternatives,
+what it cost** — and a section without a cost gets cut, because a choice with no cost is
+a preference.
+
+Both use an **architecture decision record** format, published as the body: context,
+options considered, decision, consequences, and what would make us reverse it.
+
+### Post 1 — Application architecture: how one app is put together
+
+The system: one real application, scrubbed (or Arc if the real one can't be scrubbed).
+
+- **Where the boundary sits.** The document model is IFC itself, not an internal model
+  that exports IFC. Native means every edit is a model operation, not a conversion —
+  what that bought and what it made expensive.
+- **One owner for mutations.** A command bus instead of setters scattered across the UI.
+  The wrong assumption it kills: "the next render will sort out the state".
+- **Layers that actually exist** — model, geometry, render, UI — and the dependency
+  direction between them, enforced by a lint on the import graph rather than by a wiki.
+- **What we deliberately did not use**: no ORM, no CQRS, no microservices, no plugin
+  API. Each with the reason, not the fashion.
+- **Measurement** (required): one representative feature's diff before and after the
+  command bus — files touched, lines changed, tests added — plus the forbidden-import
+  count the lint now blocks.
+- **Diagram**: module graph with the arrows that are not allowed to exist.
+
+Proves: you can draw your own system and defend every line on it.
+
+### Post 2 — Solution architecture: how the pieces talk (later, separate)
+
+Same system, wider zoom. Written only after post 1 is published, because it references
+it and because the two must not blur.
+
+- **Integration points**: browser editor ↔ compute backend ↔ authoring environment ↔
+  drawing/sheet output. Who owns state at each hop, and what the contract is.
+- **The identity problem**: one stable per-element id across processes, and where it
+  breaks (regenerated ids, copied elements, partial imports).
+- **Transport choices**: one-shot HTTP job vs stream (SSE/WebSocket); why polling was
+  correct first and what forced the change.
+- **Sync vs async**: what must be deterministic and recomputable, what may be eventual,
+  and which decisions became eventual *by accident*.
+- **Runtime choice**: serverless for the site, containers for the compute — the reason
+  is execution limits, not enthusiasm.
+- **Trust boundaries and auth**: who can see a design, where the token lives, what the
+  backend refuses to accept from the client.
+- **Measurement** (required): cost and latency per hop for one real request, and the
+  concrete failure that forced each split.
+- **Diagrams**: a solution context diagram and one sequence diagram of a single request.
+
+Proves: you can scope a whole system, not just a module.
+
+### Guardrails
+
+- Post 2 needs post 1 in the world first. Do not draft both; max 3 in drafting applies.
+- **Scrub test is mandatory**: techniques and choices only — no client names, no
+  customer drawings, no business figures, no screenshots of their output.
+- roadmap.sh nodes to *cite*, not re-teach: `ddd`, `cqrs-eventual-consistency`,
+  `microservices`, `serverless`, `layered`, `patterns--design-principles`,
+  `apis--integrations`, `documentation`, `decision-making`. The value is the case, not
+  the glossary.
+- Each post gets one diagram the reader could redraw from memory, not a matrix of boxes.
+
+---
+
 ## Rules
 
 - **Max 3 in drafting.** More than that and nothing ships.
 - A post is worth writing when it has: one problem, one wrong assumption, one measurement,
   one diagram. If it has no measurement, it's a note, not a post.
 - If an idea survives two weeks in "idea" without you wanting to write it, delete it.
-- Anything touching the former employer material must pass the scrub test first (technique only, no
-  names, no client data, no figures).
+- Anything touching former-employer material must pass the scrub test first (technique
+  only, no names, no client data, no figures).

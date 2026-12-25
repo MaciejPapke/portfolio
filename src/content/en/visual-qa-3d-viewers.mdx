@@ -1,0 +1,349 @@
+---
+title: Can an agent tell whether a building looks right?
+date: 2026-12-06
+summary: Agents can write tests that come back as numbers without breaking a sweat. The non-obvious part starts when the thing under test is a picture — a still render of a building, or worse, a 3D model you can orbit. I built a harness for a small parametric CAD project and ran 17 known-bad buildings through three different kinds of check to see what each one actually catches.
+tags: [testing, agents, ifc, rendering]
+---
+
+Agents are good at tests that come back as numbers. Give a model a function and
+it will happily write assertions, wire them into a runner and report a count of
+green ticks. That part is close to free.
+
+The non-obvious part starts when the output is a picture. A still render of a
+facade, a plan drawing, a 3D model you can orbit — there is no `expect` to write,
+no return value to compare. And this is not a niche problem: any agent that
+touches a renderer spends its day one badly-placed camera away from shipping
+something that compiles, passes every test and draws a house with no roof.
+
+So I ran an experiment on the question with a real codebase: a small
+browser-based parametric CAD project I'm building. It authors buildings natively as
+IFC, and renders them in a three.js viewer fed by `web-ifc`. 
+
+The question I wanted answered: if I hand an agent a camera and a vision model,
+how much of "does this look right" can it actually check?
+
+## The half the file can answer
+
+An IFC file is a good place to start, because it is *data*. A wall is an
+`IfcExtrudedAreaSolid`; it has a profile, a depth, an extrusion direction. So some
+questions are already answerable without rendering anything:
+
+- is every wall an extrusion, and is its height along +Z?
+- is the extrusion depth (wall height) 2.4 m, the profile width (thickness) 250 mm?
+- does every opening have a void relationship, and does every void have a fill?
+- does the slab actually sit under the ends of the walls?
+- does the fill's declared width match the hole it sits in?
+
+I wrote twelve of those checks. All ten files together validate in under a
+second, with no GPU and no browser. Then I made nine broken copies of the model, one failure each: a wall deleted, a window deleted, a door lifted 1.2 m off the floor, the roof removed, a
+wall thinned to 30 mm, every wall halved in height, a void relationship dropped, a
+250 mm pane left in a 1.2 m hole, the ground slab shifted a metre sideways.
+
+<figure>
+  <img src="/blog/visual-qa-3d-viewers/cameras.png" alt="Four renders of the same single-storey house: a three-quarter axonometric, a flat front elevation, a plan section and an interior view." />
+  <figcaption>The same model from four named cameras: axonometric, elevation, plan section, interior. Naming them is the whole enabling step — everything after this can say "from where".</figcaption>
+</figure>
+
+The checks caught **9 of 9**, each one by exactly one check, and the good file
+passes all twelve. That is a genuinely satisfying result and it is also slightly
+rigged, in a way worth being explicit about: I wrote the checks after I knew the
+list of failures. Nobody writes "does the fill width match the hole" until the day
+they don't. The honest statement is not "file checks work"; it is **file checks
+work exactly as well as your imagination of what could break**.
+
+And they have a hard ceiling. Eight of my seventeen failures don't touch the file
+at all — the IFC is byte-identical and correct in every one. They are renderer
+faults: walls drawn single-sided so the envelope is see-through, the Z-up/Y-up
+conversion skipped so the building lies on its side, a camera near plane that
+slices the geometry open, glass rendered opaque, the model mirrored on X. Score
+for the file-check arm on those: **zero out of eight**, and it never even gets to
+be wrong, because it isn't looking.
+
+<figure>
+  <img src="/blog/visual-qa-3d-viewers/renderer-faults.png" alt="Three broken renders: a facade with see-through walls, a building standing on its end, and an interior view where the camera has clipped almost everything away." />
+  <figcaption>Three renderer faults. In all three the IFC file is valid, the schema validator passes, and every file-level check is green.</figcaption>
+</figure>
+
+## Making the picture reproducible
+
+To check a picture you first have to be able to take the same picture twice. That
+turned out to be the fiddliest part, and it is all mundane:
+
+- **Named cameras.** Architecture already has the vocabulary — four elevations, a
+  plan section, an axonometric, an interior. Eight presets, each a position, a
+  target and a projection. A screenshot is now addressable: `elev-front`, not
+  "somewhere near the front".
+- **A pinned viewport.** 1280×800, `devicePixelRatio` forced to 1. A HiDPI laptop
+  and a CI box otherwise disagree about how many pixels there are.
+- **A pinned rasteriser.** Headless Chromium with ANGLE/SwiftShader, so the pixels
+  come from software, not from whatever GPU driver the machine happens to have.
+- **No damping, no idle animation.** `OrbitControls` damping makes a camera pose
+  depend on how many frames have run. Off.
+- **Readback in the same tick.** `renderer.render()` then `canvas.toDataURL()`, in
+  one call, so nothing composites in between.
+
+Then the measurement: three full runs of all eight cameras, hashing the PNGs.
+
+**8 of 8 views byte-identical. Zero pixels changed.** Not "visually
+indistinguishable" — the SHA-256 of the file is the same. That number is what
+makes everything after it possible.
+
+I keep wanting a word for this that isn't "unit test". A unit test pins a
+function's output; this pins a *frame*. The vocabulary that fits is the old
+rendering one: a **golden frame**. Capture one, and any change to it is a fact
+rather than an opinion.
+
+## The pixel diff, and the question it can't answer
+
+With a golden frame in hand, the obvious check is a pixel comparison. For each
+new render, diff it against the baseline — `pixelmatch`, threshold 0, every
+differing byte counts, no antialiasing tolerance, because there is no
+antialiasing noise left to tolerate.
+
+Result on the seventeen faults: **17 of 17 changed something.** Including the ones
+a person would never spot — a roof dropped 30 mm into the wall tops produced 0.4%
+differing pixels, which is real z-fighting that no one is going to see at this
+size. `Interior` for the camera-clipping fault: 99.3% of the frame.
+
+And one fault produced **exactly 0.00% in the plan view while scoring 3.4% in the
+elevation**: deleting a window. A section cut at 1.2 m through a window shows the
+window sill from above — a horizontal face, same normal, same material, same grey
+as the wall's own underside a metre below it. Not "similar": the same bytes. The
+camera is part of the test, not a detail of it.
+
+Perfect recall, and it is worthless on its own, because a pixel diff answers "did
+anything change" — and that was never the question. The question is whether the
+change is what you meant.
+
+To measure that half I added two changes that are *correct*: a warmer material
+palette, and a piece of furniture added inside the model. A design change is
+supposed to change the picture.
+
+**Both failed the pixel diff.** 100% of legitimate changes, flagged as failures.
+Which is exactly what you'd expect: a golden frame cannot distinguish a
+regression from a redesign, and after every real change someone has to look at the
+diff and decide, then re-baseline. That is fine as a workflow and useless as an
+oracle.
+
+<figure>
+  <img src="/blog/visual-qa-3d-viewers/pixel-diff.png" alt="Left: the good model. Middle: the same model with the floor slab shifted one metre. Right: the pixel diff, with the changed region highlighted in red." />
+  <figcaption>Baseline, a shifted floor slab, and the pixel diff. The diff marks the slab corner that moved and the slab that now sticks out past the walls. It tells you exactly where to look and nothing about whether it matters.</figcaption>
+</figure>
+
+## Asking a vision model instead
+
+The last arm is the one I actually wanted to test. Instead of comparing to a
+reference, describe what "right" means and ask a vision model to look.
+
+I kept it local and free: `qwen2.5vl:7b` through Ollama, no API key, no rate
+limit, so I could ask it the same question repeatedly and see whether the answer
+holds. The prompt is fixed and deliberately boring — the building brief (8 × 6 m,
+one partition, one door, four windows, flat roof, 250 mm walls), the name of the
+camera and a sentence about what that camera can see, five things to check, and
+`{"verdict": "ok" | "problem", "confidence": ..., "issues": [...]}`.
+
+Twenty-four scenes: five clean views as controls, the seventeen faults
+photographed from the camera most likely to show each, and the two legitimate
+changes. Five identical questions per scene — 120 judgements, seven seconds each,
+no bill.
+
+The spec matters. Without "one door, four windows" there is no such thing as
+wrong, only unfamiliar.
+
+## What the judges actually did
+
+<figure>
+  <img src="/blog/visual-qa-3d-viewers/absence.png" alt="Two identical-looking elevations of the same facade: the left one has a window, the right one does not." />
+  <figcaption>The hardest case, and the one the pixel arm never misses: the right-hand model has no window on this facade. On its own the image is not wrong — a wall is a perfectly normal thing to see. Absence only exists relative to a reference.</figcaption>
+</figure>
+
+The first run looked encouraging: it flagged 4 of the 5 clean views and 6 of the
+17 faults — the behaviour of something that has noticed a problem with the picture
+rather than with the building. Then I read the reasons.
+
+- Clean front elevation: *"no roof is visible, no windows or door are visible."*
+  Both are in the frame.
+- Clean axonometric: *"the building appears to be a cube, which does not match
+  8.0 by 6.0 metres."* It isn't a cube.
+- A plan of a perfectly good house: *"no roof is visible, no windows are visible"*
+  — which is true of every plan ever drawn, because a plan is a horizontal cut.
+- The one fault it caught with any confidence was `near-clip`, and it caught it
+  because *"the roof is not visible in this view"* — the roof was clipped away
+  along with everything else, but that is not the defect.
+
+Then the two that matter. **A building lying on its side — the whole model rotated
+90° so the roof is a vertical wall — came back `ok`, confidence 0.10.** A missing
+roof, an open box with the floor showing: `ok`. A door floating a metre above the
+ground: `ok`.
+
+And the verdicts were not stable. The same image, the same prompt, five times:
+the answer changed on **22 of 24 scenes**, mean agreement 0.73. A test whose
+answer flips between runs is not a test with a threshold problem; it has no
+threshold.
+
+So I gave it the benefit of the doubt and fixed the obvious flaw in my own
+question. A global brief ("four windows") is wrong for a single facade: the model
+was being reasonable, and the prompt was asking it to fail. The second prompt
+describes what *that camera* is supposed to show — "one flat facade containing
+the door and exactly one window" — and says explicitly not to penalise what the
+camera cannot see. That is the per-view contract a real drawing set would give a
+reviewer.
+
+The false alarms went away completely: 0 of 4 clean views, 0 of 2 legitimate
+changes. Stability improved to 0.94. And recall went from 6 of 17 to **1 of 17**
+— and the one it did flag, it flagged for the wrong reason. The building on its
+side was still `ok`, at confidence 0.33. The instruction "do not penalise what
+the camera cannot see" is, it turns out, a licence to pass everything.
+
+That is the honest answer to "how much efficacy does this provide", and it is not
+a favourable one:
+
+| arm | faults found, of 17 | wrong on clean material | verdict stable across trials |
+|---|---|---|---|
+| 12 IFC checks | 9 — every model fault, no renderer fault | 0 of 10 files | deterministic |
+| pixel diff vs golden frame | 17 | 2 of 2 legitimate changes | 8 of 8 byte-identical |
+| vision 7B, checklist prompt | 6 | 4 of 5 clean views | 2 of 24 scenes |
+| vision 7B, per-view contract | 1 | 0 of 4 clean views | 19 of 23 scenes |
+| vision 26B, per-view contract | 10 | 0 of 6 clean or legitimate | 20 of 23 scenes |
+
+For calibration: I went through the same seventeen images myself, one at a time,
+before writing any of this. Knowing which ones were broken — so this is an upper
+bound, not a fair number — I passed 7 of them. The overlap with the model's blind
+spots is almost complete: a recoloured model, a shifted slab, z-fighting, glass
+that went opaque, a wall that stopped being visible. Single images don't contain
+the information needed to fail those, for me or for it.
+
+Two caveats on the other side. This is a 26B model on a laptop, not a frontier
+vision model; the trend line suggests more parameters would keep helping, and I
+stopped at what would fit in 32 GB of RAM. And the prompt is a variable I only
+partly controlled — one ambiguous sentence moved the score by one fault and the
+false alarms from one to zero, so these numbers deserve a confidence interval I
+haven't earned the right to quote.
+
+To check that any of this carries information at all, I asked the same model about
+a blank frame: a solid 1280×800 rectangle in the viewer's own background colour,
+no building in it. Five times. It answered `ok` every time, confidence 1.0, empty
+issue list — and the same model had just called a perfectly good elevation
+defective. Whatever it was doing, it was not reading the picture.
+
+That is one model, though, and a small one. Size is the obvious variable, so I
+ran the same per-view prompt against a 26-billion-parameter model
+(`gemma4:26b`, also local, also free).
+
+The difference is not marginal, and it is not just size. Same pictures, same
+per-view contract, 26 billion parameters instead of 7: **ten of seventeen faults,
+nothing flagged that shouldn't have been, stable on 20 of 23 scenes.** With the
+earlier checklist prompt the same model had scored 11 but with one false alarm and
+two of its "catches" coming from a prompt ambiguity rather than from the picture.
+
+It caught the building lying on its side, the missing roof, the floating door, the
+deleted wall, the deleted window, the void that was never cut, the half-height
+walls, the plan that fell out of frame, the camera slicing the model open — and, to
+my surprise, the 30 mm z-fighting, which is 0.4% of the frame. Though it explained
+that one as *"only two windows are visible instead of the expected three"*: the
+verdict landed, the reasoning was invented. Read the issues list with the same
+suspicion as the verdict.
+
+The seven it missed are the seven I would have missed with one image and no
+baseline:
+
+- a wall 30 mm thick instead of 250 mm
+- a 250 mm pane sitting in a 1.2 m hole
+- the floor slab shifted a metre sideways
+- a recoloured model
+- deliberately bad lighting
+- walls turned single-sided, which at this size reads as flat shading
+- glass that went dark instead of transparent
+
+Not one of those is a wrong *shape*. They are all surface or dimension changes,
+and a single still frame has no way to say "this surface used to look different".
+Which is the same sentence as before, now with a number attached.
+
+One sentence was worth two verdicts. In this run the axonometric prompt said the
+model should show "windows on the two visible facades" while the brief said four
+windows, so the 26B model spent its attention counting windows: that ambiguity
+produced its only false alarm and two of its "catches". Adding *"the rest of the
+windows are on the facades this camera cannot see"* took it to the ten-out-of-
+seventeen above, with no false alarms at all. Two of the remaining catches still
+lean on window-counting, so treat the ten as an upper bound on what the reasoning
+was actually about — but the direction is clear. Most of the noise in this arm was
+never the pictures. It was the words.
+
+## What the vision arm is good for
+
+Structure, not surfaces.
+
+The ten the 26B model found are exactly the ones that change the envelope: a wall
+that isn't there, a roof that isn't there, a building tipped on its side, a camera
+that can't see. The seven it missed are all dimension or surface changes inside a
+shape that still looks like a house.
+
+That division is worth more than either tool alone, because it is the complement
+of the pixel diff. The pixel diff sees every surface change and cannot tell which
+ones matter. The vision model sees the structure and is blind to surfaces. Run
+both and look at where they disagree: the images the model passes and the pixels
+flag are precisely the set a human should open first. On this corpus that's seven
+images out of seventeen, down from seventeen.
+
+If I were to try again, the next thing I'd build is a *comparative* question —
+baseline and candidate side by side, "what changed, and was it intended" — rather
+than an absolute one about a single image that has to remember a spec. Absence is
+invisible in isolation and obvious in comparison, which is the one thing the pixel
+arm was always right about.
+
+## What I'd actually ship
+
+Three layers, in this order, because they fail differently:
+
+1. **File checks, blocking.** Precise, fast, boring, and only as good as the list
+   of failures you imagined. Cheap enough to run on every save. This is where a
+   model is genuinely reliable, because the output is data.
+2. **Golden frames, blocking — but only when a change is not expected.** Named
+   cameras, a stable rasteriser, a committed baseline, and the diff image attached
+   to the change. For a refactor it is the strongest tool here. For a feature it
+   is a chore, and the chore is the point: look at the picture before you accept
+   it.
+3. **A vision judge, advisory — and only at 20B and above, with a prompt written
+   per camera.** At 7B it was worse than nothing: it passed the obviously broken
+   pictures and failed the good ones, stably enough to look like a signal. At 26B
+   with a per-view contract it was worth its seven seconds: ten of seventeen, no
+   false alarms, and the misses were all things a single still cannot contain.
+
+And underneath all three: the named cameras. Not because cameras are interesting,
+but because "wrong" is meaningless without "from where". The same view presets
+that make the tests comparable are the ones I use for manual QA — which means the
+thing I check by eye and the thing the agent checks are, literally, the same
+pixels.
+
+## What would change my mind
+
+Three things I'd want to test before trusting this further:
+
+- A frontier vision model on the same grid. At a fixed prompt the jump from 7B to
+  26B was one fault found to ten, which is encouraging and also exactly the kind
+  of trend that stops being true one model later.
+- Reference pairs: show the model the baseline *and* the candidate. Every miss in
+  the 26B run is something a comparison would make visible.
+- Real regressions instead of injected ones, collected over a few months. My
+  seventeen faults are honest but they are mine, and I picked the cameras.
+
+## Reproduce it
+
+The harness is about a thousand lines, much of it comments, in the branch I built
+it on.
+
+```powershell
+python author.py                  # build/house.ifc: the model, native IFC4X3
+python visual/mutate.py           # 9 broken copies + visual/faults.json
+python visual/ifc_checks.py       # 12 checks over the good file and every mutant
+cd visual
+node run-all.mjs                  # 3x baseline + all 17 faults + pixel diffs
+node judge.mjs --model qwen2.5vl:7b --trials 5 --primary
+node report.mjs                   # the table these numbers came from
+```
+
+`judge.mjs` appends to a JSONL and skips what it already has, so a run that takes
+an hour can be stopped and resumed. Nothing in it needs an API key.
+
+Every number above comes out of a script, and the scripts are short enough to read
+in one sitting.

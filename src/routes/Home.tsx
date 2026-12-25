@@ -16,10 +16,12 @@ export default function Home() {
         <h1 className="hero__title">{t.home.title}</h1>
         <p className="hero__lead">{t.home.lead}</p>
 
-        <p className="hero__current">
-          <span className="mono muted">{t.home.currentLabel}</span>
-          <span>{t.home.current}</span>
-        </p>
+        {t.home.current && (
+          <p className="hero__current">
+            <span className="mono muted">{t.home.currentLabel}</span>
+            <span>{t.home.current}</span>
+          </p>
+        )}
 
         <div className="hero__actions">
           <Link className="button" to={`/${lang}/writing`}>
