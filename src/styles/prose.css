@@ -115,6 +115,13 @@
   font-weight: 500;
 }
 
+.prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
 .prose figure {
   margin-inline: 0;
 }

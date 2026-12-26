@@ -12,30 +12,38 @@ deliverable, read [STEPS.md](STEPS.md) first — this file is the detail behind 
 
 ## Track 0 — systems knowledge: the map under the languages
 
-**Follow:** [OSER — Open Systems Engineering Roadmap](https://oser.cc/) (project → concepts →
-sources, with a built-in editor) + [Beej's Guide to C](https://beej.us/guide/bgc/html/split/) as
-the main C text. Work **OSER Foundation in order** — Unix CLI utilities → byte buffers and
-text parsing → LRU cache → processes/memory/IPC — not the whole roadmap. The kernel, device
-driver and Raft specializations are a multi-year curriculum; leave them unless they become
-the thing I want.
+**Read first — the concepts:** OSTEP (processes, virtual memory, concurrency, file systems),
+CS:APP (bits, machine code, memory hierarchy), DDIA (storage, transactions, queues),
+networking basics, profiling.
 
-- [ ] OSER Foundation stage 1: Unix command-line utilities in C (`echo`, `cat`, `wc`,
-      `hexdump`, `head`, `cp`, `grep` + the function-pointer `utils` final project)
-- [ ] OSER Foundation stage 2: byte buffers and text parsing → LRU cache in C
+**Practice (optional, alongside — not the priority):**
+[OSER — Open Systems Engineering Roadmap](https://oser.cc/) + [Beej's Guide to C](https://beej.us/guide/bgc/html/split/).
+Use OSER Foundation stage 1 (Unix CLI utilities → byte buffers → LRU) or a small
+own-malloc/buffer exercise under AddressSanitizer only when a concept needs to be touched
+with your hands. The kernel, device-driver and Raft specializations are a multi-year
+curriculum — not now.
+
+- [ ] OSER Foundation stage 1 (optional practice): Unix command-line utilities in C
+- [ ] OSER Foundation stage 2 (optional): byte buffers and text parsing → LRU cache in C
 - [ ] OSER Development toolchain: `cc`, `-Wall -Wextra`, GDB, Make, AddressSanitizer
 
 **Why:** the languages are the vehicle; this is the judgement — knowing what a system should
 be made of, where state lives, what happens when it fails, and why. That is the part that is
 yours when working with AI: the model writes code, you own the structure.
 
-- [ ] **CS:APP** — Computer Systems: A Programmer's Perspective: bits/integers/floats,
-      machine-level code, memory hierarchy, linking, exceptions, virtual memory, I/O
-- [ ] **OSTEP** — Operating Systems: Three Easy Pieces (free online): processes, threads,
-      scheduling, virtual memory, file systems, concurrency, locks
-- [ ] **DDIA** — Designing Data-Intensive Applications: storage engines, indexes,
-      replication, partitioning, transactions, queues, batch/stream
-- [ ] **Networking basics** — TCP/IP, TLS, HTTP/1-2-3, DNS, proxies, load balancers
-- [ ] **Performance** — profiling, how to read a flamegraph, cache effects, I/O vs CPU
+- [ ] **CS:APP** — [Computer Systems: A Programmer's Perspective](https://csapp.cs.cmu.edu/):
+      bits/integers/floats, machine-level code, memory hierarchy, linking, exceptions,
+      virtual memory, I/O
+- [ ] **OSTEP** — [Operating Systems: Three Easy Pieces](https://ostep.org/) (free online):
+      processes, threads, scheduling, virtual memory, file systems, concurrency, locks
+- [ ] **DDIA** — [Designing Data-Intensive Applications](https://dataintensive.net/):
+      storage engines, indexes, replication, partitioning, transactions, queues,
+      batch/stream
+- [ ] **Networking basics** — [Beej's Guide to Network Programming](https://beej.us/guide/bgnet/),
+      [High Performance Browser Networking](https://hpbn.co/): TCP/IP, TLS, HTTP/1-2-3,
+      DNS, proxies, load balancers
+- [ ] **Performance** — [Brendan Gregg](https://www.brendangregg.com/): profiling, how to
+      read a flamegraph, cache effects, I/O vs CPU
 
 **Map to my own experience** (write one paragraph each — what I did, what the theory says,
 what I would do differently):

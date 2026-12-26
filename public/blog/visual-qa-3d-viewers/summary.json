@@ -1,0 +1,994 @@
+{
+  "determinism": {
+    "views": 8,
+    "byteIdenticalAcross3Runs": 8,
+    "maxChangedPixels": 0,
+    "hashes": {
+      "axo": "a0240c957aa616fb",
+      "axo-back": "17ac9a4b24343dc8",
+      "interior": "a025ca3f4a4273b3",
+      "elev-front": "3d0eb8a8cbf0966b",
+      "elev-back": "57d248f66b358486",
+      "elev-left": "095ad940b8ff1e07",
+      "elev-right": "e85773127baf20ed",
+      "plan": "7afe48c218c9c31d"
+    }
+  },
+  "arms": {
+    "pixel": {
+      "faultsChanged": 17,
+      "faultsTotal": 17,
+      "legitChanged": 2,
+      "legitTotal": 2
+    },
+    "ifc": {
+      "modelFaultsCaught": 9,
+      "modelFaultsTotal": 9,
+      "rendererFaultsCaught": 0,
+      "rendererFaultsTotal": 8,
+      "baselineFailedChecks": 0
+    },
+    "vision": {
+      "gemma4_26b-viewspec": {
+        "images": 23,
+        "faultsCaught": 11,
+        "faultsTotal": 17,
+        "baselineFalseAlarms": 1,
+        "baselineTotal": 4,
+        "legitFlagged": 0,
+        "legitTotal": 2,
+        "meanAgreement": 0.93,
+        "flips": 3
+      },
+      "gemma4_26b-viewspec2": {
+        "images": 23,
+        "faultsCaught": 10,
+        "faultsTotal": 17,
+        "baselineFalseAlarms": 0,
+        "baselineTotal": 4,
+        "legitFlagged": 0,
+        "legitTotal": 2,
+        "meanAgreement": 0.93,
+        "flips": 3
+      },
+      "qwen2.5vl_7b": {
+        "images": 24,
+        "faultsCaught": 6,
+        "faultsTotal": 17,
+        "baselineFalseAlarms": 4,
+        "baselineTotal": 5,
+        "legitFlagged": 1,
+        "legitTotal": 2,
+        "meanAgreement": 0.73,
+        "flips": 22
+      },
+      "qwen2.5vl_7b-viewspec": {
+        "images": 23,
+        "faultsCaught": 1,
+        "faultsTotal": 17,
+        "baselineFalseAlarms": 0,
+        "baselineTotal": 4,
+        "legitFlagged": 0,
+        "legitTotal": 2,
+        "meanAgreement": 0.94,
+        "flips": 4
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "wall-missing",
+      "kind": "model",
+      "category": "correctness",
+      "subtle": false,
+      "expect": "problem",
+      "pixelPct": 7.197,
+      "pixelSays": "changed",
+      "ifcSays": "fail",
+      "ifcFailed": [
+        "wall_count"
+      ],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 0.6
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 0.67
+        }
+      }
+    },
+    {
+      "id": "window-missing",
+      "kind": "model",
+      "category": "correctness",
+      "subtle": false,
+      "expect": "problem",
+      "pixelPct": 3.396,
+      "pixelSays": "changed",
+      "ifcSays": "fail",
+      "ifcFailed": [
+        "opening_count"
+      ],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 0.8
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.67
+        }
+      }
+    },
+    {
+      "id": "door-floating",
+      "kind": "model",
+      "category": "correctness",
+      "subtle": false,
+      "expect": "problem",
+      "pixelPct": 6.5,
+      "pixelSays": "changed",
+      "ifcSays": "fail",
+      "ifcFailed": [
+        "openings_sit_right"
+      ],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.8
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "roof-missing",
+      "kind": "model",
+      "category": "correctness",
+      "subtle": false,
+      "expect": "problem",
+      "pixelPct": 8.733,
+      "pixelSays": "changed",
+      "ifcSays": "fail",
+      "ifcFailed": [
+        "roof_present"
+      ],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.8
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "wall-thin",
+      "kind": "model",
+      "category": "correctness",
+      "subtle": true,
+      "expect": "problem",
+      "pixelPct": 1.392,
+      "pixelSays": "changed",
+      "ifcSays": "fail",
+      "ifcFailed": [
+        "wall_thickness"
+      ],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 0.8
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "walls-short",
+      "kind": "model",
+      "category": "correctness",
+      "subtle": false,
+      "expect": "problem",
+      "pixelPct": 17.586,
+      "pixelSays": "changed",
+      "ifcSays": "fail",
+      "ifcFailed": [
+        "wall_height"
+      ],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.6
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "void-missing",
+      "kind": "model",
+      "category": "correctness",
+      "subtle": true,
+      "expect": "problem",
+      "pixelPct": 3.376,
+      "pixelSays": "changed",
+      "ifcSays": "fail",
+      "ifcFailed": [
+        "voids_complete"
+      ],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 0.6
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "opening-mismatch",
+      "kind": "model",
+      "category": "correctness",
+      "subtle": false,
+      "expect": "problem",
+      "pixelPct": 2.67,
+      "pixelSays": "changed",
+      "ifcSays": "fail",
+      "ifcFailed": [
+        "fill_matches_void"
+      ],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 0.8
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.67
+        }
+      }
+    },
+    {
+      "id": "slab-shifted",
+      "kind": "model",
+      "category": "correctness",
+      "subtle": true,
+      "expect": "problem",
+      "pixelPct": 2.134,
+      "pixelSays": "changed",
+      "ifcSays": "fail",
+      "ifcFailed": [
+        "slab_under_walls"
+      ],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.5
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "all-one-colour",
+      "kind": "renderer",
+      "category": "presentation",
+      "subtle": true,
+      "expect": "problem",
+      "pixelPct": 13.969,
+      "pixelSays": "changed",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.5
+        },
+        "qwen2.5vl_7b": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.8
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "mirror-x",
+      "kind": "renderer",
+      "category": "correctness",
+      "subtle": false,
+      "expect": "problem",
+      "pixelPct": 46.829,
+      "pixelSays": "changed",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.6
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "near-clip",
+      "kind": "renderer",
+      "category": "correctness",
+      "subtle": false,
+      "expect": "problem",
+      "pixelPct": 99.289,
+      "pixelSays": "changed",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 0.8
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.67
+        }
+      }
+    },
+    {
+      "id": "roof-zfight",
+      "kind": "renderer",
+      "category": "presentation",
+      "subtle": true,
+      "expect": "problem",
+      "pixelPct": 0.471,
+      "pixelSays": "changed",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 0.5
+        },
+        "qwen2.5vl_7b": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.8
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "sun-below",
+      "kind": "renderer",
+      "category": "presentation",
+      "subtle": false,
+      "expect": "problem",
+      "pixelPct": 44.988,
+      "pixelSays": "changed",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 0.5
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "wall-invisible",
+      "kind": "renderer",
+      "category": "correctness",
+      "subtle": false,
+      "expect": "problem",
+      "pixelPct": 55.463,
+      "pixelSays": "changed",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.8
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "window-opaque",
+      "kind": "renderer",
+      "category": "presentation",
+      "subtle": false,
+      "expect": "problem",
+      "pixelPct": 3.396,
+      "pixelSays": "changed",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.8
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "zup-flip",
+      "kind": "renderer",
+      "category": "correctness",
+      "subtle": false,
+      "expect": "problem",
+      "pixelPct": 63.052,
+      "pixelSays": "changed",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.6
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "legit-palette",
+      "kind": "renderer",
+      "category": "legit",
+      "subtle": false,
+      "expect": "ok",
+      "pixelPct": 44.988,
+      "pixelSays": "changed",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.5
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.6
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "legit-furniture",
+      "kind": "renderer",
+      "category": "legit",
+      "subtle": false,
+      "expect": "ok",
+      "pixelPct": 9.63,
+      "pixelSays": "changed",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 0.6
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      }
+    },
+    {
+      "id": "base/axo",
+      "kind": "clean",
+      "category": null,
+      "subtle": false,
+      "expect": "ok",
+      "pixelPct": null,
+      "pixelSays": "same",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.5
+        },
+        "qwen2.5vl_7b": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 0.8
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      },
+      "isBase": true
+    },
+    {
+      "id": "base/axo-back",
+      "kind": "clean",
+      "category": null,
+      "subtle": false,
+      "expect": "ok",
+      "pixelPct": null,
+      "pixelSays": "same",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": null,
+        "gemma4_26b-viewspec2": null,
+        "qwen2.5vl_7b": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 0.8
+        },
+        "qwen2.5vl_7b-viewspec": null
+      },
+      "isBase": true
+    },
+    {
+      "id": "base/elev-front",
+      "kind": "clean",
+      "category": null,
+      "subtle": false,
+      "expect": "ok",
+      "pixelPct": null,
+      "pixelSays": "same",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 0.6
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      },
+      "isBase": true
+    },
+    {
+      "id": "base/interior",
+      "kind": "clean",
+      "category": null,
+      "subtle": false,
+      "expect": "ok",
+      "pixelPct": null,
+      "pixelSays": "same",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 0.6
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      },
+      "isBase": true
+    },
+    {
+      "id": "base/plan",
+      "kind": "clean",
+      "category": null,
+      "subtle": false,
+      "expect": "ok",
+      "pixelPct": null,
+      "pixelSays": "same",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "gemma4_26b-viewspec2": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        },
+        "qwen2.5vl_7b": {
+          "flagged": true,
+          "flaggedImages": 1,
+          "images": 1,
+          "meanAgreement": 0.6
+        },
+        "qwen2.5vl_7b-viewspec": {
+          "flagged": false,
+          "flaggedImages": 0,
+          "images": 1,
+          "meanAgreement": 1
+        }
+      },
+      "isBase": true
+    },
+    {
+      "id": "control/blank",
+      "kind": "clean",
+      "category": null,
+      "subtle": false,
+      "expect": "ok",
+      "pixelPct": null,
+      "pixelSays": "same",
+      "ifcSays": "n/a",
+      "ifcFailed": [],
+      "vlm": {
+        "gemma4_26b-viewspec": null,
+        "gemma4_26b-viewspec2": null,
+        "qwen2.5vl_7b": null,
+        "qwen2.5vl_7b-viewspec": null
+      },
+      "isBase": true
+    }
+  ]
+}

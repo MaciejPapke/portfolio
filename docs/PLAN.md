@@ -18,7 +18,7 @@ business figures, no screenshots of their output.
 |---|---|
 | Site (React + MDX, EN/NO) | live at https://portfolio.maciejpapke.workers.dev, one placeholder post |
 | `docs/PLAN.md` | this file |
-| `docs/IDEAS.md` | 22 post ideas + 3 research topics |
+| `docs/IDEAS.md` | 27 post ideas + 3 research topics |
 | `docs/arc-editor-chat-post.md` | hook, thesis, structure, distribution |
 | `docs/github-profile-README.md` | draft; the live version is on GitHub |
 | `ifc-revit-learnings.md` | 10 sections, scrubbed |

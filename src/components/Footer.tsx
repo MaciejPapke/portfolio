@@ -14,7 +14,7 @@ export default function Footer() {
             </a>
           </li>
           <li>
-            <a href="https://www.linkedin.com/in/maciej-papke-2a9757145/" rel="me">
+            <a href="https://www.linkedin.com/in/maciej-papke/" rel="me">
               LinkedIn
             </a>
           </li>

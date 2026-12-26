@@ -28,15 +28,15 @@ Pin exactly three. Swap as better work lands.
 
 | Pin | Repo | State |
 |---|---|---|
-| 1 | `MelhusKommune-public` | public, 77 files, sanitised, README already good — **pin now** |
-| 2 | `Konsekvensutredning` | public, README is thin (533 B) — rewrite, still fine to pin |
-| 3 | `Walltype-Export-Autodesk-Revit-API` | public, README decent — add a screenshot of the output |
+| 1 | `MelhusKommune-public` | public, 77 files, sanitised, README good — pinned |
+| 2 | `Walltype-Export-Autodesk-Revit-API` | public, README decent — pinned |
+| 3 | `work-timer` | public, real tool (extension, installer, selfcheck), README good — **pin this now** |
 
-`MelhusKommune` (private, 40 MB) is the source for the public copy. Keep it private.
+`MelhusKommune` (private, 40 MB) and `Konsekvensutredning` (made private 2026-12-17 — the
+analyses were only stubs, never finished) stay private.
 
-**Not pinned, on purpose:** `work-timer` (a real tool — extension, installer, selfcheck —
-just less relevant than the other three), `TEK17-tester` (empty, 1 KB), `threejs` /
-`City_Planning` (no README). Swap in `Arc` when it lands.
+**Not pinned:** `TEK17-tester` (work in progress), `threejs` / `City_Planning` (no README).
+Swap in `Arc` when it lands.
 
 Every pinned repo needs: a one-line description, at least 3 topics, and a README whose
 first paragraph says what it is and why it exists.
