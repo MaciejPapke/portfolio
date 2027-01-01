@@ -191,6 +191,29 @@ post — "learned X → changed Y in Arc → measured Z".
 
 ---
 
+## Certificates — policy (2026-12-26)
+
+| Certificate | Verdict | Why |
+|---|---|---|
+| Coding certificates (free or paid — Coursera, edX, LinkedIn Learning, bootcamps) | **Skip** | With two years of production work and a public portfolio they add ~nothing; free ones add less than nothing on a CV |
+| Cloud certificate — AWS SAA / Azure AZ-104 (only one) | **Maybe, later** | Some big enterprises/consultancies filter on it; do it only for a specific ad |
+| Bimcorner "Become BIM Coordinator" course | **Read the free lessons, don't buy for the certificate** | Great domain vocabulary (Norwegian BIM coordination habits, MMI, ISO 19650); the certificate is a commercial course, not an industry standard |
+| buildingSMART Professional Certification — Foundation (openBIM) | **The one worth paying for** | The only recognised industry certification in the domain; free entry-level intro at education.buildingsmart.org; do it around Step 1–2 (IFC + rules) |
+
+**Rule:** a certificate is worth it only if (a) a job ad names it, or (b) it is the industry
+standard (buildingSMART), or (c) it changes what I can build. Otherwise the learning is free —
+just don't buy the paper.
+
+**Bimcorner:** the 11 email lessons are a good free domain read — read them, no purchase.
+Possible output: a post on "what a BIM coordinator actually does in Norway" (from their
+case studies + own Melhus experience).
+
+**BIM coordinator / BIM management — parked (2026-12-26).** Not a target role. Maciej keeps
+it as a fallback only if the developer search doesn't land. No courses, no certificates, no
+applications in that direction. Revisit only on his say-so.
+
+---
+
 ## Blog posts that fall out of these tracks (also in IDEAS.md)
 
 | Post | From | Status |
